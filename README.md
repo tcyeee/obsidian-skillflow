@@ -1,6 +1,6 @@
 # SkillFlow for Obsidian
 
-[简体中文](./README.zh-CN.md) · [Community plugins](https://obsidian.md/plugins?id=skillflow) · [Download 0.1.1](https://github.com/tcyeee/obsidian-skillflow/releases/tag/0.1.1)
+[简体中文](./README.zh-CN.md) · [Community plugins](https://obsidian.md/plugins?id=skillflow) · [Download latest release](https://github.com/tcyeee/obsidian-skillflow/releases/latest)
 
 **Turn two lines of meeting notes into a checklist, right below the original text.** Save your AI prompt as a Skill. Next time, select the notes, choose **Meeting tasks** from the SkillFlow menu and review the tasks before inserting them.
 
@@ -19,7 +19,7 @@ You need **Obsidian desktop 1.13.0 or later** and access to a language model. Sk
 3. Pick a **Default model** or enter a **Custom model ID**, then click **Add**. SkillFlow uses the first provider that meets its API key requirement. A missing model there stops the run.
 4. Open a Markdown note in editing mode. Click the **lightning bolt with three lines** in the left ribbon or bottom status bar. For a quick test, select a sentence and choose **笔记纠错** (proofread).
 
-To **install manually**, download `main.js`, `manifest.json` and `styles.css` from [release 0.1.1](https://github.com/tcyeee/obsidian-skillflow/releases/tag/0.1.1). Put all three in `.obsidian/plugins/skillflow/` inside your vault, restart Obsidian and enable SkillFlow under **Community plugins**.
+To **install manually**, download `main.js`, `manifest.json` and `styles.css` from [the latest release](https://github.com/tcyeee/obsidian-skillflow/releases/latest). Put all three in `.obsidian/plugins/skillflow/` inside your vault, restart Obsidian and enable SkillFlow under **Community plugins**.
 
 ## Make a reusable “Meeting tasks” action
 

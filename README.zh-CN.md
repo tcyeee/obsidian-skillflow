@@ -1,6 +1,6 @@
 # SkillFlow for Obsidian
 
-[English](./README.md) · [从社区插件安装](https://obsidian.md/plugins?id=skillflow) · [下载 0.1.1](https://github.com/tcyeee/obsidian-skillflow/releases/tag/0.1.1)
+[English](./README.md) · [从社区插件安装](https://obsidian.md/plugins?id=skillflow) · [下载最新版](https://github.com/tcyeee/obsidian-skillflow/releases/latest)
 
 **选中两行会议记录，在原文下方插入带负责人和期限的待办清单。** 把 AI 提示词保存成一个 Skill。下次开完会，选中记录，点菜单里的「会后待办」，核对后再写入。
 
@@ -19,7 +19,7 @@
 3. 在 **Default model** 选择模型，或用 **Custom model ID** 手动填写，再点 **Add**。插件会使用列表中第一个满足密钥要求的服务。如果它缺少默认模型，本次运行会停止。
 4. 打开一篇 Markdown 笔记，进入编辑模式。点击左侧功能区或底部状态栏的**闪电加三条横线图标**。想先试一下，可以选中一句话，点 **笔记纠错**。
 
-如需**手动安装**，从 [0.1.1 发布页](https://github.com/tcyeee/obsidian-skillflow/releases/tag/0.1.1) 下载 `main.js`、`manifest.json` 和 `styles.css`，放进仓库的 `.obsidian/plugins/skillflow/` 目录，重启 Obsidian 后在「第三方插件」中启用。
+如需**手动安装**，从 [最新版发布页](https://github.com/tcyeee/obsidian-skillflow/releases/latest) 下载 `main.js`、`manifest.json` 和 `styles.css`，放进仓库的 `.obsidian/plugins/skillflow/` 目录，重启 Obsidian 后在「第三方插件」中启用。
 
 ## 把「会后待办」加到菜单里
 
