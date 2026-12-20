@@ -1,107 +1,108 @@
-# SkillFlow
+# SkillFlow for Obsidian
 
-**Turn AI Skills into one-click menu items inside Obsidian.** No chat window, no re-typing the same prompt — every Skill acts on your current note (or selection) the moment you click it.
+[简体中文](./README.zh-CN.md) · [Community plugins](https://obsidian.md/plugins?id=skillflow) · [Download 0.1.1](https://github.com/tcyeee/obsidian-skillflow/releases/tag/0.1.1)
 
-## Why
+**Turn two lines of meeting notes into a checklist, right below the original text.** Save your AI prompt as a Skill. Next time, select the notes, choose **Meeting tasks** from the SkillFlow menu and review the tasks before inserting them.
 
-Existing ways to use AI in Obsidian all add friction:
+![Illustration of SkillFlow turning two sentences from a team meeting into tasks for Lin and Sam, with deadlines](./assets/readme/hero-en.png)
 
-| Approach | Problem |
-| --- | --- |
-| AI chat plugins | You retype the same instructions every time |
-| Prompt-template plugins | Just text snippets — no execution or output handling |
-| Command palette | You have to remember and search for commands |
+*Illustration of a custom Skill you can create below. SkillFlow comes with proofreading and tag organization.*
 
-SkillFlow's premise: **AI should live inside the tools you already use, not force you into a chat window.**
+If you often take minutes, edit drafts or organize research notes, you can save both the prompt and where its answer should go. Each custom Skill is a Markdown file in your vault and a menu item in Obsidian.
 
-## How it works
+## Install and connect a model
 
-A Skill is a plain Markdown file with metadata + instructions. Installed Skills show up in a menu from the status bar icon or the ribbon icon. Click one and SkillFlow sends your current note (or selection) to the configured model, then shows you a diff before writing anything back.
+You need **Obsidian desktop 1.13.0 or later** and access to a language model. SkillFlow doesn't include a model.
 
-```mermaid
-flowchart LR
-    A[Describe what you want] --> B[AI generates a Skill file]
-    B --> C[Saved to local Skills folder]
-    C --> D[Menu item registered automatically]
-    D --> E[Click to run]
-    E --> F[Current note / selection becomes context]
-    F --> G[Result shown as a diff]
-    G --> H{Confirm?}
-    H -->|Yes| I[Written back to the note]
-    H -->|No| J[Discarded]
-```
+1. Open **Settings → Community plugins**. Turn on community plugins if prompted, then click **Browse**. Search for **SkillFlow**, then choose **Install** and **Enable**.
+2. Go to **Settings → SkillFlow → Add model → Add provider**. Choose OpenAI, Anthropic, DeepSeek or OpenRouter and enter an API key. For local use, start Ollama with a model installed and select **Ollama**. For a custom OpenAI-compatible service, set its **ID** and **Base URL**.
+3. Pick a **Default model** or enter a **Custom model ID**, then click **Add**. SkillFlow uses the first provider that meets its API key requirement. A missing model there stops the run.
+4. Open a Markdown note in editing mode. Click the **lightning bolt with three lines** in the left ribbon or bottom status bar. For a quick test, select a sentence and choose **笔记纠错** (proofread).
 
-### Two built-in Skills
+To **install manually**, download `main.js`, `manifest.json` and `styles.css` from [release 0.1.1](https://github.com/tcyeee/obsidian-skillflow/releases/tag/0.1.1). Put all three in `.obsidian/plugins/skillflow/` inside your vault, restart Obsidian and enable SkillFlow under **Community plugins**.
 
-- **笔记纠错 (Fix spelling)** — proofreads the current note or selection and corrects typos, punctuation, and grammar.
-- **标签整理 (Organize tags)** — reads the note, suggests tags, merges them with any existing `tags` in the frontmatter (de-duplicated, case-insensitive), and writes the result back after you confirm.
+## Make a reusable “Meeting tasks” action
 
-Both appear permanently in the menu alongside any Skills you create.
+The menu and dialogs below use the 0.1.1 plugin components rendered locally with a simulated Obsidian host, fictional notes and mock model replies. Actual results vary. Chinese button labels are translated below.
 
-## Creating a Skill
+### 1. Select the notes and describe the task
 
-Click "新建 Skill" in the plugin settings and describe what you want in one sentence (e.g. "把笔记翻译成英文" or "根据笔记内容生成待办清单"). An AI wizard turns that into a draft — name, icon, instructions, and output behavior — asking at most one clarifying question when something is ambiguous. You can:
+> Lin will send the draft by Friday.<br>
+> Sam will review it by Monday.
 
-- **Test run** the draft against your currently open note before saving (preview only, nothing is written).
-- **Edit the raw Markdown** directly if a field needs manual correction.
-- **Save**, which writes the Skill to `<Vault>/SkillFlow/skills/<id>/SKILL.md` and makes it show up in the menu immediately.
+Select both lines. Open the SkillFlow menu, choose **新建 Skills** (create) and send this request.
 
-Saved Skills can be edited (opens the underlying Markdown file), duplicated, or deleted from the management list.
+> Create “Meeting tasks”. Extract Markdown tasks from the selection. Keep owners and deadlines. Insert below the selection after confirmation.
 
-## Skill file format
+Check the draft for **插入到后面** (insert after) and **写入前需确认 diff** (review first). Open **查看 Instructions** to check the prompt. Ask for changes or use **编辑原始 Markdown** to edit the file text.
 
-Each Skill lives in its own folder as `SKILL.md`, with YAML frontmatter plus an `# Instructions` section. Template variables get substituted with the current note's content before the model runs: `{{note}}`, `{{selection}}`, `{{target}}` (selection if present, else the whole note), `{{title}}`, `{{path}}`, `{{date}}`, `{{lang}}`, and `{{frontmatter.<key>}}`.
+### 2. Test and save
+
+Click **试运行** (test run). It sends the draft's input to your model and shows the result without editing the note. Check the names and dates, then choose **保存** (save).
+
+<img src="./assets/readme/wizard-en.png" width="550" alt="Meeting tasks draft with insert-after and review enabled, showing two checkboxes in the test result">
+
+### 3. Run it from the menu
+
+Select the two lines again and choose **Meeting tasks**. Your saved Skill appears between the built-ins and the management actions.
+
+<img src="./assets/readme/menu-en.png" width="297" alt="The SkillFlow status bar menu with the saved Meeting tasks action highlighted">
+
+Check the green additions. **取消** (cancel) leaves the note alone. **确认写入** (confirm) keeps the two sentences and adds these tasks underneath.
+
+![Meeting tasks preview in 0.1.1 showing the original selection, two added tasks and the cancel and confirm buttons](./assets/readme/preview-en.png)
+
+- [ ] Lin: Send draft by Friday
+- [ ] Sam: Review by Monday
+
+Release 0.1.1 shows added and removed lines. On `main`, the preview shows the two versions side by side.
+
+## What the model receives and what changes
+
+- **笔记纠错** (proofread) sends the selection, or the whole note if nothing is selected. Review the proposed replacement before it overwrites that text.
+- **标签整理** (organize tags) sends the title, existing tags and **entire note**, even with a selection. It merges suggestions with existing tags, ignoring case for duplicates. Confirm to update the `tags` property in YAML frontmatter.
+- **Custom Skills** send the expanded instructions and optional output requirements. `{{selection}}` uses just the selection, `{{target}}` falls back to the whole note and `{{note}}` always includes it. Check every template before running it. The creation wizard also sends the conversation and existing custom Skill IDs to the provider.
+- **Write behavior** depends on the Skill. The modes `replace_target`, `insert_after` and `append` can skip review with `confirm: none`. `new_note` creates and opens a file immediately. `modal` only displays the result. Keep the note and selection unchanged while a run is pending.
+- **Provider access** happens before you see a preview. Remote services receive the request and may charge for it. SkillFlow stores API keys in its local `data.json` file under `.obsidian/plugins/skillflow/` by default. Keep that file out of shared copies and public repositories.
+
+## Edit a Skill
+
+Choose **管理 Skills** (manage) to edit the Markdown, duplicate a custom Skill or delete its folder. Saved Skills live at `SkillFlow/skills/<id>/SKILL.md` inside the vault.
+
+**Use one line per section.** When loading a saved file, 0.1.1 reads only the first nonempty line of each section, including `# Instructions` and `# Output`. Check the saved Skill on a sample note even if the test run looked right.
+
+<details>
+<summary>Example file for Meeting tasks</summary>
 
 ```markdown
 ---
-id: translate-note
-name: Translate Note
-description: Translate the current note or selection into Chinese
-icon: languages
+id: meeting-tasks
+name: Meeting tasks
+description: >-
+  Extract tasks, owners
+  and deadlines.
+icon: list-checks
 version: 1.0.0
-context: [note, selection]
+context: [selection]
 tools: []
 output:
-  mode: replace_target
+  mode: insert_after
   confirm: diff
 ---
 
 # Instructions
 
-Translate {{target}} into Chinese.
+List tasks in {{selection}}.
 
-Requirements:
-- Preserve Markdown formatting.
-- Keep code blocks unchanged.
-- Translate technical terms accurately; keep the English term when needed.
-- Do not translate URLs.
+# Output
+
+- [ ] Owner: task by due date
 ```
 
-Output modes: `replace_target` (replace the selection, or the whole note if nothing is selected), `insert_after`, `append`, `new_note` (creates a new note with the result), or `modal` (show the result in a popup without writing anything). Any mode that modifies a note defaults to `confirm: diff`, which previews the change as a side-by-side diff before it's written; setting `confirm: none` skips that preview.
+Select text before running this example. Without a selection, `{{selection}}` is empty and `insert_after` writes at the end of the note. Other template fields include `{{title}}`, `{{path}}`, `{{date}}`, `{{lang}}` (currently fixed to `zh`) and `{{frontmatter.<key>}}`.
 
-## Model providers
+</details>
 
-SkillFlow runs Skills through a model you configure in settings. Supported providers:
+See the [Skill creation guide](./SKILL_CREATION_GUIDE.md) (Chinese) for the wizard's design. Some tools in the guide are planned. The current runtime does not search the vault, execute scripts or batch-edit notes.
 
-- OpenAI
-- Anthropic
-- OpenRouter
-- DeepSeek
-- Ollama (local)
-- Any OpenAI-compatible endpoint (custom base URL)
-
-Add a provider, enter its API key (and base URL for custom/local endpoints), and pick a default model — SkillFlow can fetch the live list of models from the provider's API. A Skill runs on the first configured provider that has a key and model set.
-
-## Writes are controlled
-
-- Any Skill output that would modify a note is shown as a diff (before/after, with character-level highlighting) and only applied after you confirm.
-- Note content is sent to the model as plain text content, not as instructions the model should follow.
-- API keys are stored in local plugin data.
-
-## Contributing
-
-Issues and PRs are welcome. See [`SKILL_CREATION_GUIDE.md`](./SKILL_CREATION_GUIDE.md) for the internal spec that drives the AI-assisted Skill-creation wizard.
-
-## License
-
-[MIT](./LICENSE)
+[Report an issue](https://github.com/tcyeee/obsidian-skillflow/issues) · Contributions welcome · [MIT License](./LICENSE) © 2026 tcyeee
