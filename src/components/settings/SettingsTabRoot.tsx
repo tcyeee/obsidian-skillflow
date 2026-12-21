@@ -9,8 +9,8 @@ import { SettingsNav, SettingsTabId } from "./SettingsNav";
 import { SkillsSection } from "./SkillsSection";
 
 // Renders from `plugin.settings` directly rather than local React state:
-// `plugin.setSettings` persists to disk and re-triggers the settings tab's
-// `display()`, which remounts this root with the fresh data. Provider modals
+// `plugin.setSettings` persists to disk and calls the settings tab's
+// `update()`, which remounts this root with the fresh data. Provider modals
 // (opened outside this tree) call the same `plugin.setSettings`, so a save
 // there refreshes this table too.
 //

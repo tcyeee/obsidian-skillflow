@@ -1,21 +1,12 @@
-import { App, PluginSettingTab } from "obsidian";
-import { Root, createRoot } from "react-dom/client";
+import { App, PluginSettingTab, type SettingDefinitionItem } from "obsidian";
+import { createRoot } from "react-dom/client";
 
 import { SettingsTabRoot } from "../components/settings/SettingsTabRoot";
 import type { SettingsTabId } from "../components/settings/SettingsNav";
 import type SkillFlowPlugin from "../main";
 
-// The declarative settings API (getSettingDefinitions) always wraps a
-// definition in Obsidian's own .setting-group > .setting-items > .setting-item
-// scaffold, meant for discrete one-line settings rows. This panel is a whole
-// React tree with its own sub-tab nav, not a row, so instead we opt out
-// (getSettingDefinitions returns []) and fall back to the legacy imperative
-// display(), which hands us the tab's containerEl directly — no ancestor
-// wrapper to fight. The tradeoff: this tab won't appear in Obsidian's
-// built-in settings search.
 export class SkillFlowSettingTab extends PluginSettingTab {
 	plugin: SkillFlowPlugin;
-	private root: Root | null = null;
 	// Consumed by the next render so callers (e.g. the status bar's "管理
 	// Skills" action) can jump straight to a sub-tab; reset afterward so
 	// later opens (clicking the gear icon, re-saving settings) fall back to
@@ -33,24 +24,28 @@ export class SkillFlowSettingTab extends PluginSettingTab {
 		this.update();
 	}
 
-	getSettingDefinitions() {
-		return [];
-	}
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		return [
+			{
+				name: "Models and skills",
+				aliases: ["Add model", "Model providers", "Manage skills"],
+				render: (setting) => {
+					// Both sections share one React tree and one settings search result.
+					this.containerEl.addClass("skillflow-settings-tab-root");
+					setting.settingEl.empty();
+					setting.settingEl.addClass("skillflow-settings-panel");
 
-	display(): void {
-		const { containerEl } = this;
-		containerEl.empty();
-		containerEl.addClass("skillflow-settings-tab-root");
+					const root = createRoot(setting.settingEl);
+					const initialTab = this.pendingInitialTab ?? undefined;
+					this.pendingInitialTab = null;
+					root.render(<SettingsTabRoot app={this.app} plugin={this.plugin} initialTab={initialTab} />);
 
-		this.root?.unmount();
-		this.root = createRoot(containerEl);
-		const initialTab = this.pendingInitialTab ?? undefined;
-		this.pendingInitialTab = null;
-		this.root.render(<SettingsTabRoot app={this.app} plugin={this.plugin} initialTab={initialTab} />);
-	}
-
-	hide(): void {
-		this.root?.unmount();
-		this.root = null;
+					return () => {
+						root.unmount();
+						this.containerEl.removeClass("skillflow-settings-tab-root");
+					};
+				},
+			},
+		];
 	}
 }

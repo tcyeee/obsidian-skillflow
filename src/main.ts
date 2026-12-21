@@ -116,7 +116,6 @@ export default class SkillFlowPlugin extends Plugin {
 
 	/** Opens Obsidian's settings window to this plugin's tab, optionally to a specific sub-tab. */
 	private openSettings(tab?: SettingsTabId): void {
-		if (tab) this.settingTab?.openToTab(tab);
 		const setting = (
 			this.app as App & {
 				setting: { open: () => void; openTabById: (id: string) => void };
@@ -124,5 +123,7 @@ export default class SkillFlowPlugin extends Plugin {
 		).setting;
 		setting.open();
 		setting.openTabById(this.manifest.id);
+		// Opening settings can restore this tab before openTabById renders it again.
+		if (tab) this.settingTab?.openToTab(tab);
 	}
 }
